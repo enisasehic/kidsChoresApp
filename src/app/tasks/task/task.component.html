@@ -1,0 +1,23 @@
+<div class="task-card">
+  <div class="task-header">
+    <input type="checkbox" [checked]="task().completed" (change)="toggleCompleted()" />
+    <h3>{{ task().title }}</h3>
+  </div>
+  <div class="task-content">
+    <p>{{ task().details }}</p>
+  </div>
+  <div class="actions">
+    <button (click)="editTask()"><i class="fa-solid fa-pen"></i></button>
+    <button (click)="deleteTask()"><i class="fa-solid fa-trash"></i></button>
+  </div>
+  @if(editing()){
+  <form [formGroup]="editForm" (ngSubmit)="saveTask()" class="button-row">
+    <input formControlName="title" placeholder="Title" />
+    <input formControlName="details" placeholder="Details" />
+    <div class="button-row">
+      <button type="submit">💾 Save</button>
+      <button type="button" (click)="cancelEdit()">❌ Cancel</button>
+    </div>
+  </form>
+  }
+</div>

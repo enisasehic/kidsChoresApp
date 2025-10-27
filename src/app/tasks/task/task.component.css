@@ -1,0 +1,7 @@
+.actions button:hover {
+    color: #d32f2f
+}
+
+.actions button:first-child:hover {
+    color: #1976d2
+}

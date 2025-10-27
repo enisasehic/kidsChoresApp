@@ -1,0 +1,21 @@
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="title">Title:</label>
+    <input id="title" type="text" formControlName="title" />
+  </div>
+  <div>
+    <label for="details">Details:</label>
+    <textarea id="details" formControlName="details"></textarea>
+  </div>
+
+  <div>
+    <button type="submit" [disabled]="myForm.invalid">💾 Save</button>
+    <button type="reset" (click)="onCancel()">❌ Cancel</button>
+  </div>
+
+    @if (myForm.invalid && myForm.dirty) {
+  <p class="control-error">
+    Please enter your title.
+  </p>
+}
+</form>

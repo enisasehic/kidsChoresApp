@@ -1,1 +1,210 @@
-/* You can add global styles to this file, and also import other style files */
+/* === GLOBAL RESET === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+/* === PAGE LAYOUT === */
+html, body {
+  height: 100%;
+  background-color: #f7f7f7;
+  color: #333;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+app-header header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #007acc;
+  color: white;
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* MAIN CONTENT */
+main.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px;
+  gap: 24px;
+  width: 100%;
+}
+
+/* === TASK GROUPS (CHORE TYPES) === */
+.task-groups {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.task-group {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.task-group h3 {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* TASK LIST */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* TASK CARD */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* TASK HEADER */
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* TASK CONTENT */
+.task-content p {
+  font-size: 14px;
+  color: #555;
+  margin-left: 24px;
+  margin-top: 4px;
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 16px;
+}
+
+.actions button:hover {
+  color: #007acc;
+}
+
+/* ADD NEW TASK BUTTON */
+#add-new-task {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #4a90e2;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  transition: all 0.2s ease-in-out;
+}
+
+#add-new-task:hover {
+  opacity: 0.85;
+}
+
+/* WRAPPER ZA DUGME */
+.add-task-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* === NEW TASK FORM === */
+app-new-task {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+app-new-task label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+app-new-task input,
+app-new-task textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+app-new-task textarea {
+  resize: vertical;
+}
+
+app-new-task button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+app-new-task button[type="submit"] {
+  background-color: #4a90e2;
+  color: white;
+}
+
+app-new-task button[type="reset"] {
+  background-color: #ddd;
+  color: #333;
+}
+
+app-new-task button:hover {
+  opacity: 0.85;
+}
