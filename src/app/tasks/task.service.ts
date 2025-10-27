@@ -44,7 +44,7 @@ export class TaskService {
       createdDate: new Date(),
       completed: false,
     };
-    this.tasks.update((ts) => [newTask, ...ts]);
+    this.tasks.update((ts) => [...ts, newTask]);
     this.saveTasksToLocalStorage();
   }
 

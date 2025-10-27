@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../task.service';
 import { ChoreType } from '../task.model';
@@ -11,20 +11,20 @@ import { ChoreType } from '../task.model';
   styleUrl: './new-task.component.css',
 })
 export class NewTaskComponent {
+  choreTypeInput = input(ChoreType.Other);
+  private taskService = inject(TaskService);
+  cancel = output<void>();
+
   myForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
     details: new FormControl(''),
-    choreType: new FormControl(ChoreType.Other)
+    choreType: new FormControl(ChoreType.Other),
   });
 
-  private taskService = inject(TaskService);
-  cancel = output<void>();
- 
-
   onSubmit() {
-     const enteredTitle = this.myForm.controls.title.value;
-     const enteredDetails = this.myForm.controls.details.value;
-     const selectedChore = this.myForm.controls.choreType.value;
+    const enteredTitle = this.myForm.controls.title.value;
+    const enteredDetails = this.myForm.controls.details.value;
+    const selectedChore = this.choreTypeInput();
 
     if (!enteredTitle) {
       return;
@@ -32,7 +32,7 @@ export class NewTaskComponent {
     this.taskService.addTask({
       title: enteredTitle,
       details: enteredDetails ?? '',
-      choreType: selectedChore!
+      choreType: selectedChore,
     });
 
     this.myForm.reset();
