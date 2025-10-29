@@ -6,20 +6,21 @@
 <div class="task-groups">
   @for (group of choreGroups(); track group.type) {
   <div class="task-group">
-    <h3>{{ choreTypeLabels[group.type] }}</h3>
+     <i [class]="iconMap[group.type]"></i>
+    <h3>{{ group.label }}</h3>
     <div class="task-list">
       @for (task of group.tasks; track task.taskId) {
       <app-task [task]="task"></app-task>
       }
       <div>
-        @if (expanded()[group.type]) {
+        @if (isExpanded(group.type)) {
         <app-new-task
           (cancel)="collapseAddingNewTask(group.type)"
           [choreTypeInput]="group.type"
         ></app-new-task>
         } @else {
         <div>
-          <button id="add-new-task" (click)="expandToAddNewTask(group.type)">+ Add</button>
+          <button class="add-new-task" (click)="expandToAddNewTask(group.type)">+</button>
         </div>
         }
       </div>

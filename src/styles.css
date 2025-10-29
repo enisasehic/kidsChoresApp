@@ -1,210 +1,277 @@
-/* === GLOBAL RESET === */
+/* RESET & BASE */
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: system-ui, Arial, sans-serif;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
 }
 
-/* === PAGE LAYOUT === */
-html, body {
-  height: 100%;
-  background-color: #f7f7f7;
+body {
+  background: #f6f6f8;
   color: #333;
-}
-
-app-root {
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
 }
 
 /* HEADER */
-app-header header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #007acc;
+header {
+  background: #6c8ef4;
   color: white;
-  padding: 12px 0;
-  font-size: 18px;
-  font-weight: bold;
+  padding: 1.2rem 2rem;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* MAIN LAYOUT */
+.main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.filter-sidebar {
+  width: 230px;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-right: 1px solid #e1e1e1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filter-sidebar h4 {
+  font-size: 0.95rem;
+  /* color: #666; */
+  color: #6c8ef4;
+  margin-bottom: 1rem;
+  text-align: center; /* centriran tekst */
+  position: relative;
+}
+
+.filter-sidebar h4::after {
+  content: "";
+  display: block;
+  width: 100%;           /* cijela širina sidebar-a */
+  height: 1px;           /* tanka linija */
+  background: #e1e1e1;   /* boja linije */
+  margin-top: 0.3rem;    /* razmak od teksta */
+}
+
+.filter-sidebar button {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: none;
+  background: #e9ecf8;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.filter-sidebar button:hover {
+  background: #d9ddf4;
+}
+
+.filter-sidebar button.active {
+  background: #6c8ef4;
+  color: white;
 }
 
 /* MAIN CONTENT */
-main.main {
+.main-content {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 24px;
-  gap: 24px;
-  width: 100%;
+  padding: 1.8rem;
+  overflow-y: auto;
 }
 
-/* === TASK GROUPS (CHORE TYPES) === */
+/* FILTER BUTTONS IN MAIN */
+.filters {
+ display: flex;
+  justify-content: center; /* centriranje dugmadi */
+  gap: 0.6rem;
+  margin: 1rem 0; /* vertikalni razmak, horizontalno centrirano automatski */
+  width: fit-content; /* ne zauzima cijeli red */
+  align-self: center; /* dodatno osigurava centriranje unutar parenta */
+
+}
+
+.link-button.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #6c8ef4;
+}
+
+/* TASK GROUPS */
 .task-groups {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  width: 100%;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
 }
 
 .task-group {
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 12px;
-  width: 250px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid #eee;
 }
 
 .task-group h3 {
-  font-size: 16px;
-  font-weight: 600;
-  text-align: center;
-  margin-bottom: 8px;
-}
-
-/* TASK LIST */
-.task-list {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 1rem;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* TASK CARD */
 .task-card {
-  display: flex;
-  flex-direction: column;
-  background-color: #fafafa;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 10px 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #e2e2e2;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
 }
 
-/* TASK HEADER */
 .task-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.6rem;
 }
 
-/* TASK CONTENT */
+.task-header h3 {
+     font-size: 1rem;
+  line-height: 1;  /* smanjuje visinu linije da centriramo checkbox */
+  margin: 0; 
+}
+
+.task-header input[type="checkbox"] {
+  width: 18px;   /* po potrebi prilagodi */
+  height: 18px;  /* isto */
+  margin:0;
+    accent-color: #6c8ef4;; 
+ 
+}
+
 .task-content p {
-  font-size: 14px;
+  font-size: 0.85rem;
   color: #555;
-  margin-left: 24px;
-  margin-top: 4px;
+  margin-top: 0.4rem;
 }
 
-/* ACTION BUTTONS */
 .actions {
+  margin-top: 0.6rem;
   display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-  margin-top: 8px;
+  gap: 0.4rem;
 }
 
 .actions button {
-  background: none;
   border: none;
+  background: none;
   cursor: pointer;
-  color: #555;
-  font-size: 16px;
-}
-
-.actions button:hover {
-  color: #007acc;
+  padding: 0.3rem;
 }
 
 /* ADD NEW TASK BUTTON */
-#add-new-task {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 8px 14px;
-  font-size: 14px;
-  font-weight: bold;
-  color: #fff;
-  background-color: #4a90e2;
+.add-new-task {
+  display: block;
+  margin: 0.6rem 0 0 auto;
+  width: 32px;
+  height: 32px;
+  font-size: 1.4rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 50%;
+  background: #6c8ef4;
+  color: white;
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  transition: all 0.2s ease-in-out;
 }
 
-#add-new-task:hover {
-  opacity: 0.85;
-}
-
-/* WRAPPER ZA DUGME */
-.add-task-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 12px;
-}
-
-/* === NEW TASK FORM === */
-app-new-task {
+.add-task-form {
+  background: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-top: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  background-color: #fafafa;
+  gap: 0.9rem;
+  max-width: 400px;
+}
+
+.add-task-form h4 {
+  font-size: 1rem;
+  color: #444;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.form-group input,
+.form-group textarea {
   border: 1px solid #ccc;
   border-radius: 6px;
-  padding: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-app-new-task label {
-  font-weight: 600;
-  font-size: 14px;
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6c8ef4;
+  box-shadow: 0 0 0 2px rgba(108,142,244,0.2);
 }
 
-app-new-task input,
-app-new-task textarea {
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 14px;
-  background-color: #fff;
+.form-group textarea {
+  min-height: 80px;       /* barem 80px visine */
+  resize: vertical;       /* korisnik može vertikalno mijenjati veličinu */
 }
 
-app-new-task textarea {
-  resize: vertical;
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
 }
 
-app-new-task button {
-  padding: 8px 14px;
-  border-radius: 6px;
+.form-actions button {
   border: none;
-  font-size: 14px;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
   cursor: pointer;
-  font-weight: 500;
-  transition: all 0.2s ease;
+  font-size: 0.9rem;
 }
 
-app-new-task button[type="submit"] {
-  background-color: #4a90e2;
+.form-actions button[type="submit"] {
+  background: #6c8ef4;
   color: white;
 }
 
-app-new-task button[type="reset"] {
-  background-color: #ddd;
-  color: #333;
+.form-actions button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-app-new-task button:hover {
-  opacity: 0.85;
+.form-actions button[type="reset"] {
+  background: #eee;
+  color: #444;
 }
+

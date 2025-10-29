@@ -1,13 +1,24 @@
 <app-header></app-header>
 <main class="main">
-  <!-- @if (expanded()) {
-  <app-new-task (cancel)="collapseAddingNewTask()"></app-new-task>
-  } @else {
-  <div>
-    <button id="add-new-task" (click)="expandToAddNewTask()">+ Add New Task</button>
+  <aside class="filter-sidebar">
+    <h4>Timeframe</h4>
+
+    <button [class.active]="dateFilter==='all'" (click)="applyDateFilter('all')">All</button>
+    <button [class.active]="dateFilter==='today'" (click)="applyDateFilter('today')">Today</button>
+    <button  [class.active]="dateFilter==='tomorrow'" (click)="applyDateFilter('tomorrow')">Tomorrow</button>
+
+</aside>
+
+    <div class="main-content">
+        <section>
+  <div class="filters">
+    <button class="link-button" [class.active]="filter==='all'" (click)="applyFilter('all')">Show All</button>
+<span>/</span>
+    <button class="link-button"  [class.active]="filter==='unfinished'"  (click)="applyFilter('unfinished')">Show Unfinished Only</button>
   </div>
-  } -->
+</section>
   <app-tasks></app-tasks>
+  </div>
 </main>
 
 <router-outlet />

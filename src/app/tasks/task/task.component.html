@@ -11,9 +11,10 @@
     <button (click)="deleteTask()"><i class="fa-solid fa-trash"></i></button>
   </div>
   @if(editing()){
-  <form [formGroup]="editForm" (ngSubmit)="saveTask()" class="button-row">
-    <input formControlName="title" placeholder="Title" />
-    <input formControlName="details" placeholder="Details" />
+  <form class="add-task-form" [formGroup]="editForm" (ngSubmit)="saveTask()">
+    <input id='edit-title' type="text" formControlName="title" placeholder="Title" />
+    <input id='edit-details' formControlName="details" placeholder="Details" />
+    <input id='edit-date' type="date" formControlName="scheduledFor" placeholder="DueDate" />
     <div class="button-row">
       <button type="submit">💾 Save</button>
       <button type="button" (click)="cancelEdit()">❌ Cancel</button>

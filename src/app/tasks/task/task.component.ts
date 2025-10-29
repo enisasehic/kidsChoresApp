@@ -2,6 +2,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import { ChoreType, Task } from '../task.model';
 import { TaskService } from '../task.service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { formatDate } from '../../helpers/date-helper';
 
 @Component({
   selector: 'app-task',
@@ -19,7 +20,7 @@ export class TaskComponent {
   editForm = new FormGroup({
     title: new FormControl('', [Validators.required]),
     details: new FormControl(''),
-    choreType: new FormControl(ChoreType.Other)
+    scheduledFor: new FormControl(),
   });
 
   toggleCompleted() {
@@ -34,23 +35,26 @@ export class TaskComponent {
   }
 
   editTask() {
+    console.log(this.task().dueDate);
     this.editing.set(true);
     this.editForm.setValue({
       title: this.task().title,
       details: this.task().details,
-      choreType: this.task().choreType,
+      scheduledFor: formatDate(this.task().dueDate)
     });
   }
 
   saveTask() {
+    const scheduledForValue = this.editForm.controls.scheduledFor.value; 
+
     if (this.editForm.valid) {
       const updatedTask: Task = {
         ...this.task(),
         title: this.editForm.controls.title.value!,
         details: this.editForm.controls.details.value!,
-        choreType: this.editForm.controls.choreType.value!
+        dueDate: scheduledForValue ? new Date(scheduledForValue) : this.task().dueDate
       };
-      console.log(updatedTask.details);
+      console.log(updatedTask);
       this.taskService.updateTask(updatedTask);
       this.editing.set(false);
     }
