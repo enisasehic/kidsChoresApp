@@ -275,3 +275,6 @@ header {
   color: #444;
 }
 
+.task-card .add-task-form {
+  margin-top: 1rem;
+}
