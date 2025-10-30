@@ -44,20 +44,19 @@ header {
 
 .filter-sidebar h4 {
   font-size: 0.95rem;
-  /* color: #666; */
   color: #6c8ef4;
   margin-bottom: 1rem;
-  text-align: center; /* centriran tekst */
+  text-align: center;
   position: relative;
 }
 
 .filter-sidebar h4::after {
   content: "";
   display: block;
-  width: 100%;           /* cijela širina sidebar-a */
-  height: 1px;           /* tanka linija */
-  background: #e1e1e1;   /* boja linije */
-  margin-top: 0.3rem;    /* razmak od teksta */
+  width: 100%;
+  height: 1px;
+  background: #e1e1e1;
+  margin-top: 0.3rem;
 }
 
 .filter-sidebar button {
@@ -88,13 +87,12 @@ header {
 
 /* FILTER BUTTONS IN MAIN */
 .filters {
- display: flex;
-  justify-content: center; /* centriranje dugmadi */
+  display: flex;
+  justify-content: center;
   gap: 0.6rem;
-  margin: 1rem 0; /* vertikalni razmak, horizontalno centrirano automatski */
-  width: fit-content; /* ne zauzima cijeli red */
-  align-self: center; /* dodatno osigurava centriranje unutar parenta */
-
+  margin: 1rem 0;
+  width: fit-content;
+  align-self: center;
 }
 
 .link-button.active {
@@ -148,17 +146,16 @@ header {
 }
 
 .task-header h3 {
-     font-size: 1rem;
-  line-height: 1;  /* smanjuje visinu linije da centriramo checkbox */
-  margin: 0; 
+  font-size: 1rem;
+  line-height: 1;
+  margin: 0;
 }
 
 .task-header input[type="checkbox"] {
-  width: 18px;   /* po potrebi prilagodi */
-  height: 18px;  /* isto */
-  margin:0;
-    accent-color: #6c8ef4;; 
- 
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #6c8ef4;
 }
 
 .task-content p {
@@ -194,13 +191,14 @@ header {
   cursor: pointer;
 }
 
+/* ADD / EDIT TASK FORM */
 .add-task-form {
   background: #ffffff;
   border: 1px solid #e3e3e3;
   border-radius: 10px;
   padding: 1rem 1.2rem;
   margin-top: 1rem;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -238,14 +236,15 @@ header {
 .form-group textarea:focus {
   outline: none;
   border-color: #6c8ef4;
-  box-shadow: 0 0 0 2px rgba(108,142,244,0.2);
+  box-shadow: 0 0 0 2px rgba(108, 142, 244, 0.2);
 }
 
 .form-group textarea {
-  min-height: 80px;       /* barem 80px visine */
-  resize: vertical;       /* korisnik može vertikalno mijenjati veličinu */
+  min-height: 80px;
+  resize: vertical;
 }
 
+/* FORM ACTIONS */
 .form-actions {
   display: flex;
   justify-content: flex-end;
@@ -254,10 +253,17 @@ header {
 
 .form-actions button {
   border: none;
-  padding: 0.6rem 1rem;
+  padding: 0 1rem;
+  height: 36px;
+  min-width: 80px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  line-height: 1;
 }
 
 .form-actions button[type="submit"] {
@@ -268,13 +274,189 @@ header {
 .form-actions button[type="submit"]:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  background: #6c8ef4;
+  color: white;
 }
 
-.form-actions button[type="reset"] {
+.form-actions button[type="button"] {
   background: #eee;
   color: #444;
 }
 
+/* TASK CARD SPECIFIC FORM MARGIN */
 .task-card .add-task-form {
   margin-top: 1rem;
+}
+
+/* ===================================================== */
+/* POPUP DIALOG (za reaktivnu formu u <dialog>)          */
+/* ===================================================== */
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+/* Glavni kontejner dialoga */
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 2rem 2.2rem;
+  background: #ffffff;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 480px;
+  color: #333;
+  animation: dialogPop 0.25s ease-out;
+}
+
+/* Centriranje dialoga */
+dialog[open] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+/* Animacija otvaranja */
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Forma unutar dialoga (čista verzija bez okvira) */
+dialog form.add-task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  max-width: unset;
+}
+
+/* Polja i labele */
+dialog .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+dialog .form-group label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+dialog .form-group input,
+dialog .form-group textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+  font-family: "Inter", sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+dialog .form-group input:focus,
+dialog .form-group textarea:focus {
+  border-color: #6c8ef4;
+  box-shadow: 0 0 0 2px rgba(108, 142, 244, 0.2);
+  outline: none;
+}
+
+dialog .form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Dugmad unutar popup forme */
+dialog .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+dialog .form-actions button {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+dialog .form-actions button:active {
+  transform: scale(0.97);
+}
+
+dialog .form-actions button[type="submit"] {
+  background: #6c8ef4;
+  color: white;
+}
+
+dialog .form-actions button[type="submit"]:hover {
+  background: #5b7ae3;
+}
+
+dialog .form-actions button[type="button"] {
+  background: #eee;
+  color: #444;
+}
+
+dialog .form-actions button[type="button"]:hover {
+  background: #ddd;
+}
+
+/* Validacijska poruka */
+dialog .control-error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Gumb za zatvaranje (opcionalno) */
+/* Gumb za zatvaranje (×) u gornjem desnom kutu dialoga) */
+dialog .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.4rem;
+  color: #777;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+dialog .close-btn:hover {
+  background: #f0f0f0;
+  color: #333;
+  transform: scale(1.1);
+}
+
+dialog .close-btn:active {
+  transform: scale(0.95);
 }

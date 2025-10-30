@@ -2,12 +2,12 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../task.service';
 import { ChoreType } from '../task.model';
-import { formatDate } from '../../helpers/date-helper';
+import { TaskForm } from "../task-form/task-form.component";
 
 @Component({
   selector: 'app-new-task',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TaskForm],
   templateUrl: './new-task.component.html',
   styleUrl: './new-task.component.css',
 })

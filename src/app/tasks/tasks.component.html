@@ -1,15 +1,10 @@
-<!-- <div class="task-list">
-  @for (task of tasks(); track task.taskId) {
-  <app-task [task]="task"></app-task>
-  }
-</div> -->
 <div class="task-groups">
   @for (group of choreGroups(); track group.type) {
   <div class="task-group">
      <i [class]="iconMap[group.type]"></i>
     <h3>{{ group.label }}</h3>
     <div class="task-list">
-      @for (task of group.tasks; track task.taskId) {
+      @for (task of group.tasks(); track task.taskId) {
       <app-task [task]="task"></app-task>
       }
       <div>

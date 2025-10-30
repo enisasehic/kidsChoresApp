@@ -3,7 +3,6 @@ import { TaskComponent } from './task/task.component';
 import { TaskService } from './task.service';
 import { ChoreType, Task, ChoreTypeLabels, IconMap } from './task.model';
 import { NewTaskComponent } from './new-task/new-task.component';
-import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-tasks',
@@ -38,7 +37,7 @@ export class TasksComponent {
     }
 
     // vrati niz objekata za html
-    return Array.from(map, ([type, tasks]) => ({ type, tasks, label: this.choreTypeLabels[type] }));
+    return Array.from(map, ([type, tasks]) => ({ type, tasks:signal(tasks), label: this.choreTypeLabels[type] }));
   });
 
   // Inicijaliziraj sve choreType-ove na false
