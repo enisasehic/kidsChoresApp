@@ -154,7 +154,7 @@ export class TaskService {
   }
 
   filter = signal<'all' | 'unfinished'>('all');
-  dateFilter = signal<'all' | 'today' | 'tomorrow'>('today');
+  dateFilter = signal<'all' | 'today' | 'tomorrow'>('all');
 
   filteredTasks = computed(() => {
     const tasks = this._tasks();
