@@ -18,6 +18,7 @@ export class TasksComponent {
   iconMap = IconMap;
 
   ngOnInit() {
+    //api calls to go here
     console.log(this.tasks());
   }
 
