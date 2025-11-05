@@ -1,0 +1,101 @@
+[
+  {
+    "taskId": "t1",
+    "title": "Do Homework",
+    "details": "Math exercises",
+    "createdDate": "2025-11-05T00:00:00.000Z",
+    "completed": false,
+    "choreType": "StudyTasks",
+    "dueDate": "2025-11-06T00:00:00.000Z"
+  },
+  {
+    "taskId": "t2",
+    "title": "Clean Room",
+    "details": "Pick up toys and clothes",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "HomeCare",
+    "dueDate": "2025-11-05T00:00:00.000Z"
+  },
+  {
+    "taskId": "t3",
+    "title": "Brush Teeth",
+    "details": "Morning and night",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "SelfCare",
+    "dueDate": "2025-11-06T00:00:00.000Z"
+  },
+  {
+    "taskId": "t4",
+    "title": "Make Bed",
+    "details": "Straighten sheets and pillows",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": true,
+    "choreType": "HomeCare",
+    "dueDate": "2025-11-06T00:00:00.000Z"
+  },
+  {
+    "taskId": "t5",
+    "title": "Wash Hands",
+    "details": "Before meals",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": true,
+    "choreType": "SelfCare",
+    "dueDate": "2025-11-05T00:00:00.000Z"
+  },
+  {
+    "taskId": "t6",
+    "title": "Set Table",
+    "details": "For breakfast or dinner",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "MealPreparation",
+    "dueDate": "2025-11-06T00:00:00.000Z"
+  },
+  {
+    "taskId": "t7",
+    "title": "Feed Pet",
+    "details": "Give food to cat or dog",
+    "createdDate": "2025-11-02T00:00:00.000Z",
+    "completed": false,
+    "choreType": "HomeCare",
+    "dueDate": "2025-11-05T00:00:00.000Z"
+  },
+  {
+    "taskId": "t8",
+    "title": "Water Plants",
+    "details": "Water the flowers",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": false,
+    "choreType": "HomeCare",
+    "dueDate": "2025-11-06T00:00:00.000Z"
+  },
+  {
+    "taskId": "t9",
+    "title": "Read Book",
+    "details": "Read 10 pages",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "StudyTasks",
+    "dueDate": "2025-11-06T00:00:00.000Z"
+  },
+  {
+    "taskId": "t10",
+    "title": "Snack Time",
+    "details": "Prepare your own snack",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": false,
+    "choreType": "MealPreparation",
+    "dueDate": "2025-11-05T00:00:00.000Z"
+  },
+  {
+    "taskId": "t11",
+    "title": "Draw a Picture",
+    "details": "Use crayons or markers",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "Other",
+    "dueDate": "2025-11-05T00:00:00.000Z"
+  }
+]
