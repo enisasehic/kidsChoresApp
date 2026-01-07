@@ -4,6 +4,7 @@ import { ErrorService } from '../../error.service';
 import { NewTask, Task } from './task.model';
 import { catchError, map, tap, throwError } from 'rxjs';
 import { isToday, isTomorrow } from '../helpers/date-helper';
+import { environment } from '../../environments/environment'
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +19,7 @@ export class HttpTasksService {
   loadUserTasks() {
     // return this.fetchTasks("http://localhost:3000/tasks", "Something went wrong while fetching the data. Please try again later.");
     return this.fetchTasks(
-      'http://localhost:3000/tasks',
+      `${environment.apiUrl}/tasks`,
       'Something went wrong while fetching the data. Please try again later.'
     ).pipe(
       tap({
@@ -83,7 +84,7 @@ export class HttpTasksService {
     //console.log(task);
     let updatedTasks: Task[];
     return this.httpClient
-      .put<{ success: boolean; task: Task }>('http://localhost:3000/tasks', task)
+      .put<{ success: boolean; task: Task }>(`${environment.apiUrl}/tasks`, task)
       .pipe(
         map((response) => {
           if (response.success) {
@@ -107,7 +108,7 @@ export class HttpTasksService {
     //console.log(task);
     let updatedTasks: Task[];
     return this.httpClient
-      .put<{ success: boolean; task: Task }>('http://localhost:3000/tasks', task)
+      .put<{ success: boolean; task: Task }>(`${environment.apiUrl}/tasks`, task)
       .pipe(
         map((response) => {
           if (response.success) {
@@ -132,7 +133,7 @@ export class HttpTasksService {
   let updatedTasks: Task[];
 
   return this.httpClient
-    .delete<{ success: boolean; task: Task }>(`http://localhost:3000/tasks/${taskId}`)
+    .delete<{ success: boolean; task: Task }>(`${environment.apiUrl}/tasks/${taskId}`)
     .pipe(
       map((response) => {
         if (response.success) {
