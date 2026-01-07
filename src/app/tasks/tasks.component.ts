@@ -1,8 +1,11 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { TaskComponent } from './task/task.component';
 import { TaskService } from './task.service';
 import { ChoreType, Task, ChoreTypeLabels, IconMap } from './task.model';
 import { NewTaskComponent } from './new-task/new-task.component';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs';
+import { HttpTasksService } from './http-tasks.service';
 
 @Component({
   selector: 'app-tasks',
@@ -12,33 +15,65 @@ import { NewTaskComponent } from './new-task/new-task.component';
   styleUrl: './tasks.component.css',
 })
 export class TasksComponent {
-  private taskService = inject(TaskService);
-  tasks = this.taskService.filteredTasks;
+  private httpTasksService = inject(HttpTasksService);
+  tasks = computed(() => this.httpTasksService.filteredTasks());
+
   choreTypeLabels = ChoreTypeLabels;
   iconMap = IconMap;
 
+  private destroyRef = inject(DestroyRef);
+
+  httpTaskService = inject(HttpTasksService);
+  // httpTasks = this.httpTaskService.tasks; //ovdje se gubio filtering
+  httpTasks = this.httpTaskService.filteredTasks;
+  isFetching = signal(false);
+  error = signal('');
+
   ngOnInit() {
     //api calls to go here
-    console.log(this.tasks());
+
+    this.isFetching.set(true);
+    const sub = this.httpTaskService.loadUserTasks()
+    .subscribe({
+      error: (error) => {
+        console.log(error.message);
+        this.error.set(error.message)
+      },
+      complete: () => {
+        this.isFetching.set(false);
+        
+    console.log(this.httpTasks())
+      }
+    });
+
+
+    this.destroyRef.onDestroy(() => sub.unsubscribe());
   }
 
-  // Grupisanje taskova po choreType
+  // Group by choreType
   choreGroups = computed(() => {
+    
+    //map obj u koji cemo smjestiti taskove kasnije po chore type-u
     const map = new Map<ChoreType, Task[]>();
 
-    // inicijaliziraj sve tipove praznim nizom
+    // inicijalizacija mape
     Object.values(ChoreType).forEach((type) => {
       map.set(type, []);
     });
 
     // popuni sa stvarnim taskovima
-    for (const task of this.tasks()) {
-      const type = task.choreType ?? ChoreType.Other;
+    for (const task of this.httpTasks()) {
+       const type: ChoreType = Object.values(ChoreType).includes(task.choreType as ChoreType)
+      ? (task.choreType as ChoreType)
+      : ChoreType.Other;
       map.get(type)!.push(task);
     }
 
     // vrati niz objekata za html
-    return Array.from(map, ([type, tasks]) => ({ type, tasks:signal(tasks), label: this.choreTypeLabels[type] }));
+    const result = Array.from(map, ([type, tasks]) => ({ type, tasks:signal(tasks), label: this.choreTypeLabels[type] }));
+    console.log(result);
+    console.log(result[1].tasks());
+    return result;
   });
 
   // Inicijaliziraj sve choreType-ove na false
