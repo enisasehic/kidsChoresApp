@@ -26,7 +26,7 @@ let tasksData = [];
 async function loadTasks() {
   const fileContent = await fs.readFile("./data/tasks.json", "utf-8");
   const tasks = JSON.parse(fileContent);
- console.log("Tasks loaded:", tasks.length);
+ //console.log("Tasks loaded:", tasks.length);
   // override dueDate: pola danas, pola sutra
   tasksData = tasks.map((task, index) => {
     const due = index % 2 === 0 ? getTodayDate() : getTomorrowDate();
@@ -41,11 +41,24 @@ app.get("/tasks", async (req, res) => {
 });
 
 // učitaj taskove i startaj server
-loadTasks().then(() => {
-  app.listen(3000, () => {
-    console.log("Server running on http://localhost:3000");
+// loadTasks().then(() => {
+//   app.listen(3000, () => {
+//     console.log("Server running on http://localhost:3000");
+//   });
+// });
+const PORT = process.env.PORT || 3000;
+
+// učitaj taskove i startaj server
+loadTasks()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch(err => {
+    console.error("Failed to load tasks:", err);
   });
-});
+
 
 app.put("/tasks", async (req, res) => {
   const newTask = req.body; 
@@ -59,11 +72,11 @@ app.put("/tasks", async (req, res) => {
   if (index !== -1) {
     // update postojećeg
     tasksData[index] = { ...tasksData[index], ...newTask };
-    console.log(`Task ${newTask.taskId} updated`);
+    //console.log(`Task ${newTask.taskId} updated`);
   } else {
     // dodaj novi task
     tasksData.push(newTask);
-    console.log(`Task ${newTask.taskId} added`);
+    //console.log(`Task ${newTask.taskId} added`);
   }
 
   try {

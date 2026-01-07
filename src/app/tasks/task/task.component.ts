@@ -21,7 +21,7 @@ export class TaskComponent {
     // this.taskService.toggleComplete(this.task().taskId);
     const updatedTask = { ...this.task(), completed: !this.task().completed };
     this.httpTaskService.updateExistingTask(updatedTask).subscribe({
-      next: (task) => console.log('Task saved:', task),
+      //next: (task) => console.log('Task completed:', task),
       error: (err) => console.error('Error saving task:', err),
     });
   }
@@ -31,7 +31,7 @@ export class TaskComponent {
     if (confirmed) {
       // this.taskService.removeTask(this.task().taskId);
       this.httpTaskService.deleteTask(this.task().taskId).subscribe({
-        next: (task) => console.log('Task deleted:', task),
+        //next: (task) => console.log('Task deleted:', task),
         error: (err) => console.error('Error deleting task:', err),
       });
     }

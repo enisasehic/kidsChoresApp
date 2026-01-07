@@ -42,7 +42,7 @@ export class TasksComponent {
       complete: () => {
         this.isFetching.set(false);
         
-    console.log(this.httpTasks())
+    //console.log(this.httpTasks())
       }
     });
 
@@ -71,8 +71,8 @@ export class TasksComponent {
 
     // vrati niz objekata za html
     const result = Array.from(map, ([type, tasks]) => ({ type, tasks:signal(tasks), label: this.choreTypeLabels[type] }));
-    console.log(result);
-    console.log(result[1].tasks());
+    //console.log(result);
+    //console.log(result[1].tasks());
     return result;
   });
 
