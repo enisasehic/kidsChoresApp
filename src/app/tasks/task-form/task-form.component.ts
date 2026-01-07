@@ -63,7 +63,7 @@ export class TaskForm {
           dueDate: dueDate,
         })
         .subscribe({
-          next: (task) => console.log('Task saved:', task),
+          //next: (task) => console.log('Task saved:', task),
           error: (err) => console.error('Error saving task:', err),
         });
     } else if (this.mode() === 'edit' && this.task()) {
@@ -72,7 +72,7 @@ export class TaskForm {
       const updatedTask: Task = { ...currTask, title, details, dueDate };
       // this.taskService.updateTask(updatedTask);
       this.httpTaskService.updateExistingTask(updatedTask).subscribe({
-        next: (task) => console.log('Task saved:', task),
+       // next: (task) => console.log('Task saved:', task),
         error: (err) => console.error('Error saving task:', err),
       });
     }

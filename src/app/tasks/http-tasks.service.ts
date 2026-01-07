@@ -72,7 +72,7 @@ export class HttpTasksService {
   // }
 
   addNewTask(newTask: NewTask) {
-    console.log('pozivam put');
+    //console.log('pozivam put');
  
     const task: Task = {
       ...newTask,
@@ -80,7 +80,7 @@ export class HttpTasksService {
       createdDate: new Date(),
       completed: false,
     };
-    console.log(task);
+    //console.log(task);
     let updatedTasks: Task[];
     return this.httpClient
       .put<{ success: boolean; task: Task }>('http://localhost:3000/tasks', task)
@@ -99,12 +99,12 @@ export class HttpTasksService {
   }
 
     updateExistingTask(newTask: Task) {
-    console.log('pozivam put');
+    //console.log('pozivam put');
     const task: Task = {
       ...newTask,
       // completed: false,
     };
-    console.log(task);
+    //console.log(task);
     let updatedTasks: Task[];
     return this.httpClient
       .put<{ success: boolean; task: Task }>('http://localhost:3000/tasks', task)
@@ -128,7 +128,7 @@ export class HttpTasksService {
   }
 
   deleteTask(taskId: string) {
-  console.log('pozivam delete za taskId:', taskId);
+  //console.log('pozivam delete za taskId:', taskId);
   let updatedTasks: Task[];
 
   return this.httpClient
