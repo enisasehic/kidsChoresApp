@@ -123,35 +123,35 @@ export class TaskService {
     }
   }
 
-  addTask(taskData: NewTask) {
-    const newTask: Task = {
-      ...taskData,
-      taskId: new Date().getTime().toString(),
-      createdDate: new Date(),
-      completed: false,
-    };
-    this._tasks.update((ts) => [...ts, newTask]);
-    this.saveTasksToLocalStorage();
-  }
+  // addTask(taskData: NewTask) {
+  //   const newTask: Task = {
+  //     ...taskData,
+  //     taskId: new Date().getTime().toString(),
+  //     createdDate: new Date(),
+  //     completed: false,
+  //   };
+  //   this._tasks.update((ts) => [...ts, newTask]);
+  //   this.saveTasksToLocalStorage();
+  // }
 
-  removeTask(taskId: string) {
-    this._tasks.update((ts) => ts.filter((t) => t.taskId !== taskId));
-    this.saveTasksToLocalStorage();
-  }
+  // removeTask(taskId: string) {
+  //   this._tasks.update((ts) => ts.filter((t) => t.taskId !== taskId));
+  //   this.saveTasksToLocalStorage();
+  // }
 
-  updateTask(editedTask: Task) {
-    this._tasks.update((ts) =>
-      ts.map((task) => (task.taskId == editedTask.taskId ? { ...task, ...editedTask } : task))
-    );
-    this.saveTasksToLocalStorage();
-  }
+  // updateTask(editedTask: Task) {
+  //   this._tasks.update((ts) =>
+  //     ts.map((task) => (task.taskId == editedTask.taskId ? { ...task, ...editedTask } : task))
+  //   );
+  //   this.saveTasksToLocalStorage();
+  // }
 
-  toggleComplete(taskId: string) {
-    this._tasks.update((ts) =>
-      ts.map((t) => (t.taskId === taskId ? { ...t, completed: !t.completed } : t))
-    );
-    this.saveTasksToLocalStorage();
-  }
+  // toggleComplete(taskId: string) {
+  //   this._tasks.update((ts) =>
+  //     ts.map((t) => (t.taskId === taskId ? { ...t, completed: !t.completed } : t))
+  //   );
+  //   this.saveTasksToLocalStorage();
+  // }
 
   filter = signal<'all' | 'unfinished'>('all');
   dateFilter = signal<'all' | 'today' | 'tomorrow'>('all');
@@ -176,7 +176,7 @@ export class TaskService {
     return filtered;
   });
 
-  private saveTasksToLocalStorage() {
-    localStorage.setItem('tasks', JSON.stringify(this.tasks()));
-  }
+  // private saveTasksToLocalStorage() {
+  //   localStorage.setItem('tasks', JSON.stringify(this.tasks()));
+  // }
 }

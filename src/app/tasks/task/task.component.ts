@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { ChoreType, Task } from '../task.model';
-import { TaskService } from '../task.service';
+import { HttpTasksService } from '../http-tasks.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { TaskForm } from '../task-form/task-form.component';
 
@@ -13,18 +13,27 @@ import { TaskForm } from '../task-form/task-form.component';
 })
 export class TaskComponent {
   task = input.required<Task>();
-  private taskService = inject(TaskService);
+  private httpTaskService = inject(HttpTasksService);
 
   editing = signal(false);
 
   toggleCompleted() {
-    this.taskService.toggleComplete(this.task().taskId);
+    // this.taskService.toggleComplete(this.task().taskId);
+    const updatedTask = { ...this.task(), completed: !this.task().completed };
+    this.httpTaskService.updateExistingTask(updatedTask).subscribe({
+      next: (task) => console.log('Task saved:', task),
+      error: (err) => console.error('Error saving task:', err),
+    });
   }
 
   deleteTask() {
     const confirmed = confirm('Are you sure you want to delete this task?');
     if (confirmed) {
-      this.taskService.removeTask(this.task().taskId);
+      // this.taskService.removeTask(this.task().taskId);
+      this.httpTaskService.deleteTask(this.task().taskId).subscribe({
+        next: (task) => console.log('Task deleted:', task),
+        error: (err) => console.error('Error deleting task:', err),
+      });
     }
   }
 

@@ -1,0 +1,119 @@
+[
+  {
+    "taskId": "t1",
+    "title": "Do Homework",
+    "details": "Math exercises",
+    "createdDate": "2025-11-05T00:00:00.000Z",
+    "completed": true,
+    "choreType": "study-tasks",
+    "dueDate": "2026-01-07T00:00:00.000Z"
+  },
+  {
+    "taskId": "t3",
+    "title": "Brush Teeth",
+    "details": "Morning and night",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "self-care",
+    "dueDate": "2026-01-06T23:00:00.000Z"
+  },
+  {
+    "taskId": "t4",
+    "title": "Make Bed",
+    "details": "Straighten sheets and pillows",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": true,
+    "choreType": "home-care",
+    "dueDate": "2026-01-08T00:00:00.000Z"
+  },
+  {
+    "taskId": "t5",
+    "title": "Wash Hands",
+    "details": "Before meals",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": true,
+    "choreType": "self-care",
+    "dueDate": "2026-01-06T23:00:00.000Z"
+  },
+  {
+    "taskId": "t6",
+    "title": "Set Table",
+    "details": "For breakfast or dinner",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "meal-prep",
+    "dueDate": "2026-01-07T23:00:00.000Z"
+  },
+  {
+    "taskId": "t7",
+    "title": "Feed Pet",
+    "details": "Give food to cat or dog",
+    "createdDate": "2025-11-02T00:00:00.000Z",
+    "completed": true,
+    "choreType": "home-care",
+    "dueDate": "2026-01-06T23:00:00.000Z"
+  },
+  {
+    "taskId": "t9",
+    "title": "Read Book",
+    "details": "Read 15 pages",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "study-tasks",
+    "dueDate": "2026-01-07T00:00:00.000Z"
+  },
+  {
+    "taskId": "t10",
+    "title": "Snack Time",
+    "details": "Prepare your own snack",
+    "createdDate": "2025-11-03T00:00:00.000Z",
+    "completed": false,
+    "choreType": "meal-prep",
+    "dueDate": "2026-01-08T00:00:00.000Z"
+  },
+  {
+    "taskId": "t11",
+    "title": "Draw a Picture",
+    "details": "Use crayons or markers",
+    "createdDate": "2025-11-04T00:00:00.000Z",
+    "completed": false,
+    "choreType": "other",
+    "dueDate": "2026-01-06T23:00:00.000Z"
+  },
+  {
+    "title": "Print papers",
+    "details": "",
+    "choreType": "study-tasks",
+    "dueDate": "2026-01-07T00:00:00.000Z",
+    "taskId": "1762779529774",
+    "createdDate": "2025-11-10T12:58:49.774Z",
+    "completed": false
+  },
+  {
+    "title": "Cleaning task",
+    "details": "",
+    "choreType": "home-care",
+    "dueDate": "2026-01-07T00:00:00.000Z",
+    "taskId": "1762780486059",
+    "createdDate": "2025-11-10T13:14:46.059Z",
+    "completed": false
+  },
+  {
+    "title": "Comb hair",
+    "details": "",
+    "choreType": "self-care",
+    "dueDate": "2026-01-07T00:00:00.000Z",
+    "taskId": "1767779522327",
+    "createdDate": "2026-01-07T09:52:02.327Z",
+    "completed": false
+  },
+  {
+    "title": "Water the plants",
+    "details": "",
+    "choreType": "home-care",
+    "dueDate": "2026-01-07T00:00:00.000Z",
+    "taskId": "1767784676467",
+    "createdDate": "2026-01-07T11:17:56.467Z",
+    "completed": false
+  }
+]

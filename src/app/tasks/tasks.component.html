@@ -1,7 +1,18 @@
 <div class="task-groups">
-  @for (group of choreGroups(); track group.type) {
+  @if(error()) {
+  <div>
+    <p>Something went wrong while fetching the data. Please try again later.</p>
+  </div>
+
+  } @if(isFetching() && !error()) {
+  <div class="loading-content">
+    <i class="fa fa-spinner fa-spin fa-2x"></i>
+    <p>Loading tasks...</p>
+  </div>
+
+  } @if(!isFetching() && !error()) { @for (group of choreGroups(); track group.type) {
   <div class="task-group">
-     <i [class]="iconMap[group.type]"></i>
+    <i [class]="iconMap[group.type]"></i>
     <h3>{{ group.label }}</h3>
     <div class="task-list">
       @for (task of group.tasks(); track task.taskId) {
@@ -9,10 +20,8 @@
       }
       <div>
         @if (isExpanded(group.type)) {
-        <app-new-task
-          (cancel)="collapseAddingNewTask(group.type)"
-          [choreTypeInput]="group.type"
-        ></app-new-task>
+        <app-new-task (cancel)="collapseAddingNewTask(group.type)" [choreTypeInput]="group.type">
+        </app-new-task>
         } @else {
         <div>
           <button class="add-new-task" (click)="expandToAddNewTask(group.type)">+</button>
@@ -21,5 +30,5 @@
       </div>
     </div>
   </div>
-  }
+  } }
 </div>
