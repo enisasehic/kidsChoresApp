@@ -457,3 +457,109 @@ dialog .close-btn:hover {
 dialog .close-btn:active {
   transform: scale(0.95);
 }
+
+/* RESPONSIVE - MOBILE */
+@media (max-width: 768px) {
+  /* Main layout: sidebar sakriven */
+  .main {
+    flex-direction: column;
+  }
+
+  .filter-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e1e1e1;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0.5rem;
+  }
+
+  .filter-sidebar h4 {
+    display: none; /* sakrij naslov na mobile */
+  }
+
+  .filter-sidebar button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .filters {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.8rem 0;
+    width: 100%;
+  }
+
+  .task-groups {
+    grid-template-columns: 1fr; /* jedan task group po redu */
+    gap: 1rem;
+  }
+
+  .task-group h3 {
+    font-size: 1rem;
+  }
+
+  .task-card {
+    padding: 0.6rem;
+  }
+
+  .task-header h3 {
+    font-size: 0.95rem;
+  }
+
+  .task-content p {
+    font-size: 0.8rem;
+  }
+
+  .add-new-task {
+    width: 28px;
+    height: 28px;
+    font-size: 1.2rem;
+  }
+
+  /* Dialog i forme */
+  dialog {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  dialog form.add-task-form {
+    gap: 0.8rem;
+  }
+
+  dialog .form-actions button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Za još manje ekrane (mobilni telefoni < 480px) */
+@media (max-width: 480px) {
+  header {
+    font-size: 1.1rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .filter-sidebar button {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .task-header h3 {
+    font-size: 0.9rem;
+  }
+
+  .task-content p {
+    font-size: 0.75rem;
+  }
+
+  .add-new-task {
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+  }
+}
